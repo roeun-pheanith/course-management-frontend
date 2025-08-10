@@ -1,0 +1,31 @@
+<div class="dashboard-container">
+  <h1>Teacher Dashboard</h1>
+
+  <div class="card">
+    <h3>My Courses</h3>
+    <ul *ngIf="myCourses.length > 0">
+      <li *ngFor="let course of myCourses">
+        <h4>{{ course.title }} ({{ course.students }} Students)</h4>
+        <button
+          (click)="onManageCourse(course.id)"
+          *ngIf="authService.hasPermission('MANAGE_COURSE')"
+        >
+          Manage
+        </button>
+        <button
+          (click)="onViewStudents(course.id)"
+          *ngIf="authService.hasPermission('VIEW_STUDENTS')"
+        >
+          View Students
+        </button>
+      </li>
+    </ul>
+    <p *ngIf="myCourses.length === 0">You are not teaching any courses yet.</p>
+  </div>
+
+  <div class="card" *ngIf="authService.hasPermission('CREATE_COURSE')">
+    <h3>Create a New Course</h3>
+    <p>Use the form below to create a new course.</p>
+    <button>Go to Course Creation Form</button>
+  </div>
+</div>

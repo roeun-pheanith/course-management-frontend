@@ -1,0 +1,43 @@
+<div class="dashboard-container">
+  <h1>Admin Dashboard</h1>
+
+  <div class="card">
+    <h3>Manage Users</h3>
+    <p>This is where you can view and manage all users in the system.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.role }}</td>
+          <td>
+            <button (click)="onManageUser(user.id)" *ngIf="authService.hasPermission('MANAGE_USERS')">
+              Manage
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>System-wide Courses</h3>
+    <p>View and manage all courses.</p>
+    <ul>
+      <li *ngFor="let course of courses">
+        {{ course.title }} - Taught by: {{ course.teacher }}
+      </li>
+    </ul>
+    <button *ngIf="authService.hasPermission('CREATE_COURSE')">
+      Add New Course
+    </button>
+  </div>
+</div>

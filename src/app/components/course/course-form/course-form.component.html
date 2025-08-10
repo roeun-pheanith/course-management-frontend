@@ -1,0 +1,115 @@
+<form
+  [formGroup]="courseForm"
+  (ngSubmit)="onSubmit()"
+  enctype="multipart/form-data"
+  class="container mt-4 p-4 border rounded shadow-sm bg-light"
+>
+  <h4 class="mb-4">{{ isEditMode ? 'Edit Course' : 'Upload New Course' }}</h4>
+
+  <div class="mb-3">
+    <label for="title" class="form-label">Title</label>
+    <input
+      type="text"
+      id="title"
+      formControlName="title"
+      class="form-control"
+      placeholder="Enter course title"
+      required
+    />
+    <div *ngIf="courseForm.get('title')?.invalid && courseForm.get('title')?.touched" class="text-danger mt-1">
+      Title is required.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description</label>
+    <textarea
+      id="description"
+      formControlName="description"
+      class="form-control"
+      rows="3"
+      placeholder="Short course description"
+      required
+    ></textarea>
+    <div *ngIf="courseForm.get('description')?.invalid && courseForm.get('description')?.touched" class="text-danger mt-1">
+      Description is required.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="content" class="form-label">Detailed Content</label>
+    <textarea
+      id="content"
+      formControlName="content"
+      class="form-control"
+      rows="6"
+      placeholder="Detailed course content (e.g., curriculum, topics)"
+      required
+    ></textarea>
+    <div *ngIf="courseForm.get('content')?.invalid && courseForm.get('content')?.touched" class="text-danger mt-1">
+      Detailed content is required.
+    </div>
+  </div>
+
+  <div class="form-check form-switch mb-3">
+    <input
+      type="checkbox"
+      id="isFree"
+      formControlName="isFree"
+      class="form-check-input"
+    />
+    <label class="form-check-label" for="isFree">Free Course</label>
+  </div>
+
+  <div class="mb-3">
+    <label for="thumbnail" class="form-label">Thumbnail Image</label>
+    <input
+      type="file"
+      id="thumbnail"
+      (change)="onThumbnailSelected($event)"
+      accept="image/*"
+      class="form-control"
+      [required]="!isEditMode" />
+    <div *ngIf="isEditMode && courseForm.get('thumbnailUrl')?.value && !thumbnailFile" class="mt-2">
+      <p class="text-muted small mb-1">Current Thumbnail:</p>
+      <img [src]="courseForm.get('thumbnailUrl')?.value" alt="Current Thumbnail" style="max-width: 200px; height: auto; border: 1px solid #ddd;"/>
+    </div>
+    <div *ngIf="!thumbnailFile && !isEditMode && courseForm.get('thumbnail')?.errors?.['required'] && courseForm.get('thumbnail')?.touched" class="text-danger mt-1">
+      Thumbnail is required for new courses.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="video" class="form-label">Video File</label>
+    <input
+      type="file"
+      id="video"
+      (change)="onVideoSelected($event)"
+      accept="video/*"
+      class="form-control"
+      [required]="!isEditMode" />
+    <div *ngIf="isEditMode && courseForm.get('videoUrl')?.value && !videoFile" class="mt-2">
+      <p class="text-muted small mb-1">Current Video Preview:</p>
+      <video [src]="courseForm.get('videoUrl')?.value" controls style="max-width: 400px; height: auto; background-color: #000;"></video>
+    </div>
+    <div *ngIf="!videoFile && !isEditMode && courseForm.get('video')?.errors?.['required'] && courseForm.get('video')?.touched" class="text-danger mt-1">
+      Video file is required for new courses.
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class="btn btn-primary w-100"
+    [disabled]="!courseForm.valid || (!isEditMode && (!thumbnailFile || !videoFile))"
+  >
+    {{ isEditMode ? 'Update Course' : 'Upload Course' }}
+  </button>
+
+  <button
+    type="button"
+    class="btn btn-secondary w-100 mt-2"
+    (click)="goBackToList()"
+  >
+    Back to List
+  </button>
+</form>
